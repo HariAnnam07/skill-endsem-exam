@@ -1,0 +1,24 @@
+const students = [
+    { name: "Amit", dob: "2003-11-28" },
+    { name: "Riya", dob: "2004-03-15" },
+    { name: "John", dob: "2003-11-28" }
+];
+
+function checkBirthdays() {
+    const today = new Date();
+    const tDay = today.getDate();
+    const tMonth = today.getMonth() + 1;
+
+    students.forEach(student => {
+        const dob = new Date(student.dob);
+        const dDay = dob.getDate();
+        const dMonth = dob.getMonth() + 1;
+
+        if (tDay === dDay && tMonth === dMonth) {
+            alert(`🎉 Today is ${student.name}'s Birthday!`);
+            // or show toast
+        }
+    });
+}
+
+checkBirthdays();
